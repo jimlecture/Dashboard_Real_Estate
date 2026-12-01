@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Generated data cache (can be rebuilt from CSV via backend/etl.py)
+data/*.parquet
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Raw data
+Real_Estate_Sales_2001-2024_GL.csv
