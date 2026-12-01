@@ -1,12 +1,29 @@
+# =============================================================================
+# Connecticut Real Estate Statistical Analytics Dashboard (2001–2024)
+# Python Dependencies for Conda Environment (Recommended: Python 3.11)
+#
+# Cara instalasi di Conda env:
+#   conda create -n realestate_stats python=3.11 -y
+#   conda activate realestate_stats
+#   pip install -r backend/requirements.txt
+# =============================================================================
+
+# --- Web API & ASGI Server ---
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
 pydantic>=2.7.0
+
+# --- Data Engine, ETL & Parquet Storage ---
 duckdb>=1.1.0
 pyarrow>=17.0.0
 pandas>=2.2.0
 numpy>=1.26.4,<2.3
+
+# --- Statistical Analysis, Econometrics, Time Series & Clustering ---
 scipy>=1.13.0
 statsmodels>=0.14.2
 scikit-learn>=1.5.0
+
+# --- Testing & Development (opsional untuk menjalankan pytest) ---
 pytest>=8.0.0
 httpx>=0.27.0
