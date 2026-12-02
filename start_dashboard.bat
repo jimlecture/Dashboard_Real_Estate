@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0"
 echo ========================================================================
 echo  Connecticut Real Estate Statistical Analytics Dashboard (2001-2024)
 echo ========================================================================
@@ -17,5 +18,8 @@ if not exist "data\real_estate_clean.parquet" (
 )
 
 echo [INFO] Starting FastAPI + Statistical Engine on http://127.0.0.1:8000 ...
-start "" http://127.0.0.1:8000
+echo [INFO] Waiting for server to be ready before opening browser...
+
+start "" /b powershell -NoProfile -WindowStyle Hidden -Command "$deadline = (Get-Date).AddSeconds(60); while ((Get-Date) -lt $deadline) { try { $r = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/api/health' -UseBasicParsing -TimeoutSec 2; if ($r.StatusCode -eq 200) { Start-Process 'http://127.0.0.1:8000'; break } } catch {} Start-Sleep -Milliseconds 300 }"
+
 "%PYTHON_EXE%" -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
