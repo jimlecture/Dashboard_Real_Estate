@@ -4,6 +4,7 @@ A web-based statistical analytics platform powered by **Python (FastAPI + DuckDB
 
 ## Quick Start
 
+### Windows
 1. **Conda Environment** (installed on Drive `D:`):
    ```powershell
    conda activate D:\ProgramData\conda_envs\realestate_stats
@@ -19,9 +20,17 @@ A web-based statistical analytics platform powered by **Python (FastAPI + DuckDB
    ```
    Then open **http://127.0.0.1:8000**.
 
-4. **Development Mode (Hot-Reload Frontend + Backend)**:
-   * Terminal 1 (Backend): `D:\ProgramData\conda_envs\realestate_stats\python.exe -m uvicorn backend.app.main:app --reload --port 8000`
-   * Terminal 2 (Frontend): `cd frontend && npm run dev` (opens `http://localhost:5173`)
+### macOS (Intel & Apple Silicon)
+Ensure `Real_Estate_Sales_2001-2024_GL.csv` (or `data/real_estate_clean.parquet`) is in the project root, then run:
+```bash
+chmod +x start_dashboard.sh
+./start_dashboard.sh
+```
+The script will automatically create/activate the `realestate_stats` Conda environment (Python 3.11), install packages from `requirements.txt`, build `frontend/dist` if needed (requires Node.js), run one-time ETL to generate `data/real_estate_clean.parquet`, start the server, and open **http://127.0.0.1:8000** in your browser.
+
+### Development Mode (Hot-Reload Frontend + Backend)
+* Terminal 1 (Backend): `python -m uvicorn backend.app.main:app --reload --port 8000`
+* Terminal 2 (Frontend): `cd frontend && npm run dev` (opens `http://localhost:5173`)
 
 ## Six Statistical Modules
 1. **Overview & Data Quality Audit** — Robust KPIs (Median, 5% Trimmed Mean, IQR, MAD), 24-year price/volume trajectory, harmonized property schema, Non-Use code audit.
